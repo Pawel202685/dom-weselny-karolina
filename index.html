@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>document.documentElement.classList.add("js")</script>
-<title>Dom Weselny „Karolina” Radomyśl nad Sanem – wesela i noclegi</title>
+<script>if("IntersectionObserver" in window)document.documentElement.classList.add("js")</script>
+<title>Dom Weselny „Karolina”, Radomyśl nad Sanem – wesela i noclegi</title>
 <meta name="description" content="Wesela, chrzciny, komunie i jubileusze wśród zieleni i koni. Dwie klimatyzowane sale, pokoje do wynajęcia, ogród z altaną i parking – Radomyśl nad Sanem.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dom Weselny „Karolina” – Radomyśl nad Sanem">
 <meta property="og:description" content="Wesela i przyjęcia wśród lasów, łąk i koni. Dwie klimatyzowane sale, ogród z altaną i pokoje do wynajęcia.">
 <meta property="og:url" content="https://pawel202685.github.io/dom-weselny-karolina/">
-<meta property="og:image" content="https://pawel202685.github.io/dom-weselny-karolina/zdjecia/og.jpg">
+<meta property="og:image" content="https://pawel202685.github.io/dom-weselny-karolina/zdjecia/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Staw z drewnianym mostkiem w ogrodzie Domu Weselnego Karolina">
@@ -77,7 +77,6 @@
   .head .script{font-family:var(--script);font-size:2.6rem;color:var(--gold);line-height:1}
   .head h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,4.5vw,3.4rem);line-height:1.15;color:var(--forest);margin:6px 0 18px}
   .head p{color:var(--muted)}
-  .ornament{width:120px;margin:0 auto 18px;color:var(--gold)}
 
   /* ABOUT */
   .about{background:var(--paper)}
@@ -90,7 +89,7 @@
   .frame::before{content:"";position:absolute;inset:-18px 18px 18px -18px;border:1px solid var(--gold)}
   .photo{position:relative;width:100%;height:100%;overflow:hidden;background:var(--forest)}
   .stats{display:flex;gap:44px;margin-top:34px;flex-wrap:wrap}
-  .stat b{display:block;font-family:var(--serif);font-size:2.6rem;font-weight:500;color:var(--forest);line-height:1}
+  .stat b{display:block;font-family:var(--serif);font-size:2.6rem;font-weight:500;color:var(--forest);line-height:1;font-variant-numeric:lining-nums}
   .stat span{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 
   /* FEATURES */
@@ -164,17 +163,17 @@
   .ci small{display:block;font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold-2)}
   .ci a,.ci span{text-decoration:none;font-size:1.08rem}
   .ci a:hover{color:var(--gold-2)}
-  .fb{display:inline-flex;align-items:center;gap:10px;margin-top:10px}
   .map{position:relative;min-height:460px;background:var(--sage)}
   .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.35) sepia(.15)}
   .map-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:40px 28px;text-align:center;color:var(--forest);
           background:radial-gradient(circle at 50% 38%,rgba(255,253,248,.9),rgba(255,253,248,0) 62%),linear-gradient(160deg,#e3e8d9,#c9d3bd)}
   .map-ph svg{width:46px;color:var(--gold)}
-  .map-ph b{font-family:var(--serif);font-weight:500;font-size:1.55rem;line-height:1.25}
+  .map-ph b{font-family:var(--serif);font-weight:500;font-size:1.55rem;line-height:1.25;font-variant-numeric:lining-nums}
   .map-ph .btns{margin-top:4px}
-  .map-ph button.btn{font-family:inherit;font-weight:inherit;cursor:pointer}
+  .map-ph button.btn{font-family:inherit;font-weight:inherit;line-height:inherit;cursor:pointer}
   .map-ph .btn.solid:hover{background:var(--forest);color:var(--cream);border-color:var(--forest)}
   .map-ph small{max-width:360px;font-size:.78rem;line-height:1.6;opacity:.75}
+  html:not(.js) #mapBtn,html:not(.js) .map-ph small{display:none}
 
   footer{background:#162a21;color:rgba(248,243,234,.7);padding:46px 0;text-align:center;font-size:.85rem}
   footer .logo{display:inline-block;margin-bottom:12px}
@@ -206,13 +205,17 @@
   /* Reveal – treść chowamy tylko wtedy, gdy działa JavaScript */
   .js .reveal{opacity:0;transform:translateY(30px);transition:opacity 1s ease, transform 1s ease}
   .js .reveal.in{opacity:1;transform:none}
+  .js .feat.reveal.in{transition:opacity 1s ease, transform .4s, box-shadow .4s}
   .js .feat.reveal.in:hover{transform:translateY(-6px)}
 
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .hero-bg{animation:none}
     .js .reveal{opacity:1;transform:none;transition:none}
+    .js .feat.reveal.in{transition:none}
+    .scroll-hint::after{animation:none}
   }
+  @media print{.js .reveal{opacity:1;transform:none}}
 
   /* Responsive */
   @media (max-width:1080px){
@@ -282,12 +285,12 @@
     <div class="about-text reveal">
       <div class="script">Witamy</div>
       <h2>Miejsce, w&nbsp;którym czas płynie wolniej</h2>
-      <p>Dom Weselny „Karolina” leży w&nbsp;Radomyślu nad Sanem, otoczony zielenią, lasem i&nbsp;spokojem wiejskiego krajobrazu. To miejsce stworzone z&nbsp;myślą o&nbsp;najważniejszych dniach w&nbsp;życiu – tych, które chce się zapamiętać na zawsze.</p>
-      <p>U&nbsp;nas goście czują się jak u&nbsp;siebie. Stawiamy na serdeczną, rodzinną atmosferę, dobrą kuchnię i&nbsp;dbałość o&nbsp;każdy szczegół – od pierwszej rozmowy aż po ostatni taniec.</p>
-      <blockquote>Przyrody, koni i&nbsp;takiej atmosfery nie da się stworzyć w&nbsp;mieście.</blockquote>
+      <p>Dom Weselny „Karolina” leży w&nbsp;Radomyślu nad Sanem, otoczony zielenią, lasem i&nbsp;spokojem wiejskiego krajobrazu. To miejsce stworzone z&nbsp;myślą o&nbsp;najważniejszych dniach w&nbsp;życiu&nbsp;– tych, które chce się zapamiętać na zawsze.</p>
+      <p>U&nbsp;nas goście czują się jak u&nbsp;siebie. Stawiamy na serdeczną, rodzinną atmosferę, dobrą kuchnię i&nbsp;dbałość o&nbsp;każdy szczegół&nbsp;– od pierwszej rozmowy aż po ostatni taniec.</p>
+      <blockquote>Przyrody, koni i&nbsp;takiej atmosfery nie da się odtworzyć w&nbsp;mieście.</blockquote>
       <div class="stats">
         <div class="stat"><b>2</b><span>Klimatyzowane sale</span></div>
-        <div class="stat"><b>7–21</b><span>Codziennie w&nbsp;kontakcie</span></div>
+        <div class="stat"><b>7–21</b><span>Kontakt<br>codziennie</span></div>
         <div class="stat"><b>∞</b><span>Zieleni wokół</span></div>
       </div>
     </div>
@@ -305,7 +308,7 @@
     <div class="head reveal">
       <div class="script">Nasze atuty</div>
       <h2>Wszystko, czego potrzeba do pięknego przyjęcia</h2>
-      <p>Komfortowe sale, uroki natury i&nbsp;nocleg – wszystko w&nbsp;jednym miejscu.</p>
+      <p>Komfortowe sale, uroki natury i&nbsp;nocleg&nbsp;– w&nbsp;jednym miejscu.</p>
     </div>
     <div class="feat-grid">
       <div class="feat reveal">
@@ -321,17 +324,17 @@
       <div class="feat reveal">
         <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 54 V26 L32 12 L54 26 V54 Z"/><path d="M24 54 V38 h16 v16"/><path d="M4 30 L32 8 L60 30"/></svg>
         <h3>Dwie sale</h3>
-        <p>Eleganckie, przestronne i&nbsp;klimatyzowane sale – na kameralne spotkanie rodzinne i&nbsp;na huczne wesele.</p>
+        <p>Eleganckie, przestronne i&nbsp;klimatyzowane sale&nbsp;– na kameralne spotkanie rodzinne i&nbsp;na huczne wesele.</p>
       </div>
       <div class="feat reveal">
         <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 46 V22 M6 36 h52 v10 M58 36 V30 a8 8 0 0 0 -8 -8 H28 v14"/><circle cx="17" cy="29" r="5"/><path d="M6 46 v6 M58 46 v6"/></svg>
         <h3>Pokoje do wynajęcia</h3>
-        <p>Dużo pokoi na miejscu – dla gości weselnych, ale też dla turystów i&nbsp;podróżnych. <a href="#noclegi" style="color:var(--gold)">Zobacz noclegi →</a></p>
+        <p>Dużo pokoi na miejscu&nbsp;– dla gości weselnych, ale też dla turystów i&nbsp;podróżnych. <a href="#noclegi" style="color:var(--gold)">Zobacz noclegi →</a></p>
       </div>
       <div class="feat reveal">
         <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 30 L32 12 L56 30"/><line x1="14" y1="30" x2="14" y2="54"/><line x1="50" y1="30" x2="50" y2="54"/><path d="M14 38 Q32 28 50 38"/><path d="M4 54 h56"/></svg>
         <h3>Ogród ze stawem i&nbsp;altaną</h3>
-        <p>Duży ogród ze stawem, mostkiem, altaną i&nbsp;placem zabaw – idealny na ślub plenerowy, spotkania przy grillu i&nbsp;kociołku oraz zabawy najmłodszych.</p>
+        <p>Duży ogród ze stawem, mostkiem, altaną i&nbsp;placem zabaw&nbsp;– idealny na ślub plenerowy, spotkania przy grillu i&nbsp;kociołku oraz harce najmłodszych.</p>
       </div>
       <div class="feat reveal">
         <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8" y="8" width="48" height="48" rx="6"/><path d="M24 46 V18 h10 a8 8 0 0 1 0 16 H24"/></svg>
@@ -351,10 +354,10 @@
     <div class="reveal">
       <div class="script">Wyjątkowy klimat</div>
       <h2>Wesele w&nbsp;towarzystwie koni</h2>
-      <p>To, co wyróżnia „Karolinę”, to bliskość natury – a&nbsp;w&nbsp;niej konie. Ich spokój i&nbsp;piękno nadają przyjęciu niezwykły, sielski charakter, którego nie znajdziecie w&nbsp;typowej sali weselnej.</p>
+      <p>To, co wyróżnia „Karolinę”, to bliskość natury&nbsp;– a&nbsp;w&nbsp;niej konie. Ich spokój i&nbsp;piękno nadają przyjęciu niezwykły, sielski charakter, którego nie znajdziecie w&nbsp;typowej sali weselnej.</p>
       <ul>
         <li>Romantyczna sesja zdjęciowa Pary Młodej z&nbsp;końmi w&nbsp;tle</li>
-        <li>Plenerowe kadry wśród łąk i&nbsp;lasu – bez wyjeżdżania z&nbsp;wesela</li>
+        <li>Plenerowe kadry wśród łąk i&nbsp;lasu&nbsp;– bez wyjeżdżania z&nbsp;wesela</li>
         <li>Atrakcja, którą zachwycą się dzieci i&nbsp;dorośli</li>
       </ul>
       <a href="#kontakt" class="btn">Zapytajcie o&nbsp;szczegóły</a>
@@ -371,12 +374,12 @@
       <p>Każde wydarzenie przygotowujemy indywidualnie, z&nbsp;dbałością o&nbsp;smak, wystrój i&nbsp;dobrą atmosferę.</p>
     </div>
     <div class="events-grid reveal">
-      <div class="event"><div class="num">01</div><h3>Wesela</h3><p>Dzień, który pamięta się przez całe życie – od ceremonii w&nbsp;plenerze po zabawę do białego rana.</p></div>
+      <div class="event"><div class="num">01</div><h3>Wesela</h3><p>Dzień, który pamięta się przez całe życie&nbsp;– od ceremonii w&nbsp;plenerze po zabawę do białego rana.</p></div>
       <div class="event"><div class="num">02</div><h3>Chrzciny</h3><p>Kameralne, rodzinne przyjęcie w&nbsp;ciepłej i&nbsp;spokojnej atmosferze.</p></div>
       <div class="event"><div class="num">03</div><h3>Komunie</h3><p>Uroczysty obiad, a&nbsp;dla dzieci ogród i&nbsp;plac zabaw do szaleństw.</p></div>
       <div class="event"><div class="num">04</div><h3>Jubileusze</h3><p>Rocznice, urodziny i&nbsp;inne ważne okazje celebrowane w&nbsp;gronie najbliższych.</p></div>
       <div class="event"><div class="num">05</div><h3>Imprezy firmowe</h3><p>Spotkania, integracje i&nbsp;firmowe wigilie z&nbsp;dala od biurowej codzienności.</p></div>
-      <div class="event"><div class="num">06</div><h3>Grill i&nbsp;kociołek</h3><p>Imprezy w&nbsp;ogrodzie – grill, kociołek i&nbsp;biesiada pod altaną.</p></div>
+      <div class="event"><div class="num">06</div><h3>Grill i&nbsp;kociołek</h3><p>Imprezy w&nbsp;ogrodzie&nbsp;– grill, kociołek i&nbsp;biesiada pod altaną.</p></div>
     </div>
   </div>
 </section>
@@ -424,15 +427,15 @@
     <div class="reveal">
       <div class="script">Noclegi</div>
       <h2>Pokoje do wynajęcia</h2>
-      <p class="lead">Mamy <strong>dużo pokoi do wynajęcia</strong> – i&nbsp;nie tylko dla gości weselnych. Zatrzymaj się u&nbsp;nas na jedną noc albo na dłużej i&nbsp;odpocznij w&nbsp;ciszy, z&nbsp;lasem i&nbsp;zielenią za oknem.</p>
+      <p class="lead">Mamy <strong>dużo pokoi do wynajęcia</strong>&nbsp;– i&nbsp;nie tylko dla gości weselnych. Zatrzymaj się u&nbsp;nas na jedną noc albo na dłużej i&nbsp;odpocznij w&nbsp;ciszy, z&nbsp;lasem i&nbsp;zielenią za oknem.</p>
       <div class="room-list">
         <div class="room-item">
           <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.4-9.3-9C1.2 8.9 3 5 6.6 5 9 5 10.6 6.6 12 8.4 13.4 6.6 15 5 17.4 5 21 5 22.8 8.9 21.3 12 19 16.6 12 21 12 21Z"/></svg>Dla gości weselnych</h4>
-          <p>Goście z&nbsp;daleka nocują na miejscu – bez szukania hotelu i&nbsp;martwienia się o&nbsp;powrót po zabawie.</p>
+          <p>Goście z&nbsp;daleka nocują na miejscu&nbsp;– bez szukania hotelu i&nbsp;martwienia się o&nbsp;powrót po zabawie.</p>
         </div>
         <div class="room-item">
           <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3 L5 14 h4 L4 21 h16 l-5 -7 h4 Z"/></svg>Dla turystów i&nbsp;podróżnych</h4>
-          <p>Spokojna baza w&nbsp;Radomyślu nad Sanem – blisko lasów, z&nbsp;dala od zgiełku.</p>
+          <p>Spokojna baza w&nbsp;Radomyślu nad Sanem&nbsp;– blisko lasów, z&nbsp;dala od zgiełku.</p>
         </div>
         <div class="room-item">
           <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 20c0-3.3 2.5-6 5.5-6s5.5 2.7 5.5 6M13 15.2c1-.8 2.2-1.2 3.5-1.2 2.8 0 5 2.4 5 5.5"/></svg>Dla grup i&nbsp;firm</h4>
@@ -463,7 +466,7 @@
       <button class="tile" type="button" data-full="zdjecia/sala-weselna-2048.webp" data-caption="Sala weselna" aria-label="Powiększ zdjęcie: Sala weselna"><img src="zdjecia/sala-weselna-640.webp" srcset="zdjecia/sala-weselna-640.webp 640w, zdjecia/sala-weselna-1200.webp 1200w" sizes="(max-width:960px) 100vw, 600px" width="1200" height="800" loading="lazy" decoding="async" alt="Jasna, przestronna sala weselna z nakrytymi stołami"><span>Sala weselna</span></button>
       <button class="tile" type="button" data-full="zdjecia/altany-2048.webp" data-caption="Altany z huśtawkami" aria-label="Powiększ zdjęcie: Altany z huśtawkami"><img src="zdjecia/altany-640.webp" srcset="zdjecia/altany-640.webp 640w, zdjecia/altany-1200.webp 1200w" sizes="(max-width:960px) 50vw, 300px" width="1200" height="779" loading="lazy" decoding="async" alt="Altany z białymi zasłonami i huśtawkami w ogrodzie"><span>Altany z&nbsp;huśtawkami</span></button>
       <button class="tile" type="button" data-full="zdjecia/wiejski-stol-2048.webp" data-caption="Wiejski stół" aria-label="Powiększ zdjęcie: Wiejski stół"><img src="zdjecia/wiejski-stol-640.webp" srcset="zdjecia/wiejski-stol-640.webp 640w, zdjecia/wiejski-stol-1200.webp 1200w" sizes="(max-width:960px) 50vw, 300px" width="1200" height="800" loading="lazy" decoding="async" alt="Wiejski stół z wędlinami i swojskim jadłem"><span>Wiejski stół</span></button>
-      <button class="tile" type="button" data-full="zdjecia/ogrod-kaczki-1734.webp" data-caption="Skalny ogród" aria-label="Powiększ zdjęcie: Skalny ogród"><img src="zdjecia/ogrod-kaczki-640.webp" srcset="zdjecia/ogrod-kaczki-640.webp 640w, zdjecia/ogrod-kaczki-1200.webp 1200w" sizes="(max-width:960px) 50vw, 640px" width="1200" height="901" loading="lazy" decoding="async" alt="Kaczki w skalnym ogrodzie" style="object-position:56% 50%"><span>Skalny ogród</span></button>
+      <button class="tile" type="button" data-full="zdjecia/ogrod-kaczki-1734.webp" data-caption="Ogród skalny" aria-label="Powiększ zdjęcie: Ogród skalny"><img src="zdjecia/ogrod-kaczki-640.webp" srcset="zdjecia/ogrod-kaczki-640.webp 640w, zdjecia/ogrod-kaczki-1200.webp 1200w" sizes="(max-width:960px) 50vw, 640px" width="1200" height="901" loading="lazy" decoding="async" alt="Kaczki w skalnym ogrodzie" style="object-position:56% 50%"><span>Ogród skalny</span></button>
       <button class="tile" type="button" data-full="zdjecia/staw-mostek-1734.webp" data-caption="Staw z mostkiem" aria-label="Powiększ zdjęcie: Staw z mostkiem"><img src="zdjecia/staw-mostek-640.webp" srcset="zdjecia/staw-mostek-640.webp 640w, zdjecia/staw-mostek-1200.webp 1200w" sizes="(max-width:960px) 50vw, 300px" width="1200" height="901" loading="lazy" decoding="async" alt="Staw z drewnianym mostkiem i latarniami w ogrodzie"><span>Staw z&nbsp;mostkiem</span></button>
       <button class="tile" type="button" data-full="zdjecia/plener-love-1499.webp" data-caption="Plener do zdjęć" aria-label="Powiększ zdjęcie: Plener do zdjęć"><img src="zdjecia/plener-love-640.webp" srcset="zdjecia/plener-love-640.webp 640w, zdjecia/plener-love-1200.webp 1200w" sizes="(max-width:960px) 100vw, 600px" width="1200" height="758" loading="lazy" decoding="async" alt="Napis LOVE z kwiatów na trawniku wśród tui" style="object-position:50% 55%"><span>Plener do zdjęć</span></button>
       <button class="tile" type="button" data-full="zdjecia/druga-sala-2048.webp" data-caption="Druga sala" aria-label="Powiększ zdjęcie: Druga sala"><img src="zdjecia/druga-sala-640.webp" srcset="zdjecia/druga-sala-640.webp 640w, zdjecia/druga-sala-1200.webp 1200w" sizes="(max-width:960px) 50vw, 300px" width="1200" height="900" loading="lazy" decoding="async" alt="Druga sala z drewnianym parkietem i długimi stołami"><span>Druga sala</span></button>
@@ -480,7 +483,7 @@
   <img class="cta-bg" src="zdjecia/altany-noca-1280.webp" srcset="zdjecia/altany-noca-1280.webp 1280w, zdjecia/altany-noca-1920.webp 1920w" sizes="100vw" width="1920" height="1449" loading="lazy" decoding="async" alt="">
   <div class="wrap reveal">
     <div class="script">Wasz dzień, nasze serce</div>
-    <p>Zadzwońcie i&nbsp;umówcie się na spotkanie. Pokażemy sale, pokoje, ogród i&nbsp;okolicę – i&nbsp;opowiemy, jak możemy przygotować Wasze przyjęcie lub pobyt.</p>
+    <p>Zadzwońcie i&nbsp;umówcie się na spotkanie. Pokażemy sale, pokoje, ogród i&nbsp;okolicę&nbsp;– i&nbsp;opowiemy, jak możemy przygotować Wasze przyjęcie lub pobyt.</p>
     <div class="btns"><a href="tel:+48608352732" class="btn solid">+48&nbsp;608&nbsp;352&nbsp;732</a><a href="https://www.facebook.com/domkarolina/" target="_blank" rel="noopener" class="btn">Napiszcie na Facebooku</a></div>
   </div>
 </section>
@@ -508,7 +511,7 @@
             <button type="button" class="btn solid" id="mapBtn">Pokaż mapę</button>
             <a class="btn dark" href="https://www.google.com/maps/dir/?api=1&amp;destination=ul.%20Legion%C3%B3w%201%2C%2037-455%20Radomy%C5%9Bl%20nad%20Sanem" target="_blank" rel="noopener">Wyznacz trasę</a>
           </div>
-          <small>Mapa Google wczyta się dopiero po kliknięciu – wtedy przeglądarka połączy się z&nbsp;serwerami Google.</small>
+          <small>Mapa Google wyświetli się po kliknięciu.</small>
         </div>
       </div>
     </div>
@@ -532,8 +535,10 @@
 
 <script>
   // Animacje przy przewijaniu
-  const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.12});
-  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.12});
+    document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+  }
 
   // Powiększanie zdjęć w galerii
   const lb = document.getElementById("lb");
@@ -583,7 +588,10 @@
     f.title = "Mapa dojazdu";
     f.src = "https://maps.google.com/maps?q=ul.%20Legion%C3%B3w%201%2C%2037-455%20Radomy%C5%9Bl%20nad%20Sanem&z=15&output=embed";
     const m = document.getElementById("map");
-    m.replaceChildren(f);
+    m.textContent = "";
+    m.appendChild(f);
+    f.tabIndex = -1;
+    f.focus({ preventScroll: true });
   });
 
   document.getElementById("yr").textContent = new Date().getFullYear();
