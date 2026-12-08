@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dom Weselny „Karolina” – wesela i pokoje do wynajęcia, Radomyśl nad Sanem</title>
+<meta name="description" content="Dom Weselny Karolina w Radomyślu nad Sanem – wesela, chrzciny, komunie i jubileusze wśród lasów, w otoczeniu przyrody i koni. Dwie klimatyzowane sale, dużo pokoi do wynajęcia, ogród z altaną.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dom Weselny „Karolina” – Radomyśl nad Sanem">
+<meta property="og:description" content="Wesela i przyjęcia wśród lasów, łąk i koni. Dwie klimatyzowane sale, ogród z altaną i pokoje do wynajęcia.">
+<meta property="og:url" content="https://pawel202685.github.io/dom-weselny-karolina/">
+<meta property="og:image" content="https://pawel202685.github.io/dom-weselny-karolina/zdjecia/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#1f3a2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:#1f3a2e; --forest-2:#2c5140; --moss:#6f8a5b; --sage:#c9d3bd;
+    --cream:#f8f3ea; --paper:#fffdf8; --gold:#b8935a; --gold-2:#d8b97f;
+    --ink:#2a2a24; --muted:#6b6a60;
+    --serif:"Cormorant Garamond", Georgia, serif;
+    --script:"Great Vibes", "Segoe Script", "Brush Script MT", "Apple Chancery", cursive;
+    --sans:"Jost", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);font-weight:300;color:var(--ink);background:var(--paper);line-height:1.7;font-size:17px}
+  img,svg{display:block;max-width:100%}
+  a{color:inherit}
+  .wrap{width:min(1180px,92%);margin:0 auto}
+
+  /* NAV */
+  nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .4s, box-shadow .4s, padding .4s;padding:22px 0}
+  nav.scrolled{background:rgba(31,58,46,.97);box-shadow:0 6px 30px rgba(0,0,0,.15);padding:12px 0}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between}
+  .logo{font-family:var(--script);font-size:2.1rem;color:var(--cream);text-decoration:none;line-height:1}
+  .logo small{display:block;font-family:var(--sans);font-size:.62rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold-2);margin-top:2px}
+  .menu{display:flex;gap:28px;list-style:none}
+  .menu a{color:var(--cream);text-decoration:none;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;position:relative}
+  .menu a::after{content:"";position:absolute;left:0;bottom:-6px;height:1px;width:0;background:var(--gold-2);transition:width .3s}
+  .menu a:hover::after{width:100%}
+  .burger{display:none;background:none;border:0;color:var(--cream);font-size:1.8rem;cursor:pointer}
+
+  /* HERO */
+  .hero{position:relative;min-height:100vh;display:grid;place-items:center;text-align:center;color:var(--cream);overflow:hidden;
+        background:linear-gradient(180deg,#22392f 0%,#3f5a47 38%,#c9a27a 72%,#e9c99a 100%)}
+  .hero-content{position:relative;z-index:3;padding:120px 20px 180px;max-width:860px}
+  .eyebrow{letter-spacing:.42em;text-transform:uppercase;font-size:.78rem;color:var(--gold-2)}
+  .hero h1{font-family:var(--script);font-weight:400;font-size:clamp(4rem,11vw,8.5rem);line-height:1;margin:14px 0 6px;text-shadow:0 4px 30px rgba(0,0,0,.25)}
+  .hero .sub{font-family:var(--serif);font-size:clamp(1.25rem,2.4vw,1.7rem);font-style:italic;opacity:.95}
+  .divider{display:flex;align-items:center;gap:14px;justify-content:center;margin:26px auto;color:var(--gold-2)}
+  .divider span{height:1px;width:70px;background:currentColor;opacity:.7}
+  .btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+  .btn{display:inline-block;padding:15px 34px;border:1px solid var(--gold-2);color:var(--cream);text-decoration:none;letter-spacing:.2em;text-transform:uppercase;font-size:.78rem;transition:.3s;background:transparent}
+  .btn.solid{background:#9c7844;border-color:#9c7844}
+  .btn:hover{background:var(--cream);color:var(--forest);border-color:var(--cream)}
+  .btn.dark{color:var(--forest);border-color:var(--forest)}
+  .btn.dark:hover,.rooms .btn.solid:hover{background:var(--forest);color:var(--cream);border-color:var(--forest)}
+  .tags{margin-top:16px;font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;opacity:.85}
+  .scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;color:var(--cream);font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;opacity:.8}
+  .scroll-hint::after{content:"";display:block;width:1px;height:40px;background:var(--cream);margin:10px auto 0;animation:drop 2s infinite}
+  @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* SECTIONS */
+  section{padding:120px 0}
+  .head{text-align:center;max-width:720px;margin:0 auto 64px}
+  .head .script{font-family:var(--script);font-size:2.6rem;color:var(--gold);line-height:1}
+  .head h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,4.5vw,3.4rem);line-height:1.15;color:var(--forest);margin:6px 0 18px}
+  .head p{color:var(--muted)}
+  .ornament{width:120px;margin:0 auto 18px;color:var(--gold)}
+
+  /* ABOUT */
+  .about{background:var(--paper)}
+  .about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:80px;align-items:center}
+  .about-text h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,4vw,3.2rem);line-height:1.15;color:var(--forest);margin:6px 0 24px}
+  .about-text .script{font-family:var(--script);font-size:2.4rem;color:var(--gold)}
+  .about-text p{margin-bottom:18px;color:#4a4a42}
+  .about-text blockquote{font-family:var(--serif);font-style:italic;font-size:1.45rem;color:var(--forest-2);border-left:2px solid var(--gold);padding-left:22px;margin:30px 0}
+  .frame{position:relative;aspect-ratio:4/5}
+  .frame::before{content:"";position:absolute;inset:-18px 18px 18px -18px;border:1px solid var(--gold)}
+  .photo{position:relative;width:100%;height:100%;overflow:hidden;background:var(--forest)}
+  .photo .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:24px;color:rgba(248,243,234,.85);font-size:.72rem;letter-spacing:.25em;text-transform:uppercase}
+  .stats{display:flex;gap:44px;margin-top:34px;flex-wrap:wrap}
+  .stat b{display:block;font-family:var(--serif);font-size:2.6rem;font-weight:500;color:var(--forest);line-height:1}
+  .stat span{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+
+  /* FEATURES */
+  .features{background:var(--cream)}
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .feat{background:var(--paper);padding:46px 36px;text-align:center;border:1px solid rgba(184,147,90,.2);transition:transform .4s, box-shadow .4s}
+  .feat:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(31,58,46,.1)}
+  .feat .ic{width:62px;height:62px;margin:0 auto 22px;color:var(--gold)}
+  .feat h3{font-family:var(--serif);font-weight:500;font-size:1.6rem;color:var(--forest);margin-bottom:10px}
+  .feat p{font-size:.95rem;color:var(--muted)}
+
+  /* HORSES */
+  .horses{position:relative;background:var(--forest);color:var(--cream);overflow:hidden}
+  .horses::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 80% 20%,rgba(216,185,127,.18),transparent 55%)}
+  .horses-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+  .horses .script{font-family:var(--script);font-size:2.6rem;color:var(--gold-2)}
+  .horses h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,4.5vw,3.4rem);line-height:1.15;margin:6px 0 24px}
+  .horses p{opacity:.88;margin-bottom:18px}
+  .horses ul{list-style:none;margin:26px 0 34px}
+  .horses li{padding:12px 0 12px 34px;border-bottom:1px solid rgba(248,243,234,.12);position:relative}
+  .horses li::before{content:"";position:absolute;left:4px;top:22px;width:14px;height:1px;background:var(--gold-2)}
+  .horse-art{position:relative;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 60%,#e7c48f 0%,#c99a62 40%,#2c5140 75%);display:grid;place-items:center;box-shadow:0 0 0 12px rgba(216,185,127,.12),0 0 0 26px rgba(216,185,127,.06)}
+  .horse-art svg{width:78%}
+
+  /* EVENTS */
+  .events-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(184,147,90,.25);border:1px solid rgba(184,147,90,.25)}
+  .event{background:var(--paper);padding:48px 40px;position:relative;overflow:hidden;transition:background .4s}
+  .event .num{font-family:var(--serif);font-size:3.4rem;color:var(--sage);line-height:1;transition:color .4s}
+  .event h3{font-family:var(--serif);font-weight:500;font-size:1.75rem;color:var(--forest);margin:8px 0 10px;transition:color .4s}
+  .event p{font-size:.95rem;color:var(--muted);transition:color .4s}
+  .event:hover{background:var(--forest)}
+  .event:hover h3,.event:hover p{color:var(--cream)}
+  .event:hover .num{color:var(--gold-2)}
+
+  /* ROOMS */
+  .rooms{background:var(--cream)}
+  .rooms-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:center}
+  .rooms .script{font-family:var(--script);font-size:2.6rem;color:var(--gold);line-height:1}
+  .rooms h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,4vw,3.2rem);line-height:1.15;color:var(--forest);margin:6px 0 20px}
+  .rooms .lead{color:#4a4a42;margin-bottom:30px}
+  .rooms .lead strong{font-weight:500;color:var(--forest)}
+  .frame.wide{aspect-ratio:5/4}
+  .room-list{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:36px}
+  .room-item{background:var(--paper);padding:24px 22px;border:1px solid rgba(184,147,90,.22);transition:transform .4s, box-shadow .4s}
+  .room-item:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(31,58,46,.09)}
+  .room-item h4{font-family:var(--serif);font-weight:500;font-size:1.3rem;line-height:1.2;color:var(--forest);margin-bottom:8px;display:flex;gap:10px;align-items:center}
+  .room-item h4 svg{width:24px;flex:none;color:var(--gold)}
+  .room-item p{font-size:.9rem;color:var(--muted);line-height:1.6}
+
+  /* GALLERY */
+  .gallery{background:var(--paper)}
+  .gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:14px}
+  .gal > :nth-child(1){grid-column:span 2;grid-row:span 2}
+  .gal > :nth-child(4){grid-row:span 2}
+  .gal > :nth-child(6),.gal > :nth-child(10){grid-column:span 2}
+  .note{text-align:center;margin-top:36px}
+  .note a{color:var(--forest);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:3px;letter-spacing:.15em;text-transform:uppercase;font-size:.8rem}
+
+  /* CTA */
+  .cta{position:relative;padding:130px 0;text-align:center;color:var(--cream);overflow:hidden;background:linear-gradient(180deg,#2c5140,#1f3a2e)}
+  .cta .wrap{position:relative}
+  .cta .script{font-family:var(--script);font-size:clamp(3rem,7vw,5rem);color:var(--gold-2);line-height:1.1}
+  .cta p{font-family:var(--serif);font-size:1.4rem;font-style:italic;max-width:640px;margin:18px auto 34px;opacity:.92}
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:0;box-shadow:0 30px 70px rgba(31,58,46,.12)}
+  .contact-info{background:var(--forest);color:var(--cream);padding:60px 54px}
+  .contact-info h3{font-family:var(--serif);font-weight:500;font-size:2.2rem;margin-bottom:30px}
+  .ci{display:flex;gap:18px;margin-bottom:28px}
+  .ci svg{width:24px;flex:none;color:var(--gold-2);margin-top:4px}
+  .ci small{display:block;font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold-2)}
+  .ci a,.ci span{text-decoration:none;font-size:1.08rem}
+  .ci a:hover{color:var(--gold-2)}
+  .fb{display:inline-flex;align-items:center;gap:10px;margin-top:10px}
+  .map{min-height:460px;background:var(--sage)}
+  .map iframe{width:100%;height:100%;min-height:460px;border:0;filter:grayscale(.35) sepia(.15)}
+
+  footer{background:#162a21;color:rgba(248,243,234,.7);padding:46px 0;text-align:center;font-size:.85rem}
+  footer .logo{display:inline-block;margin-bottom:12px}
+
+  /* PHOTOS */
+  .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;animation:kb 16s ease-out both}
+  @keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+  .hero.has-photo::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(18,36,28,.66) 0%,rgba(18,36,28,.42) 36%,rgba(18,36,28,.48) 64%,rgba(18,36,28,.86) 100%)}
+  .photo img,.horse-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .horse-art.has-photo{overflow:hidden;background:var(--forest-2)}
+  .cta-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3}
+  .room-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px}
+  .thumb{position:relative;display:block;aspect-ratio:4/3;border:0;padding:0;cursor:zoom-in;overflow:hidden;background:var(--sage)}
+  .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+  .thumb:hover img{transform:scale(1.06)}
+  .tile{position:relative;display:block;border:0;padding:0;overflow:hidden;cursor:zoom-in;background:var(--forest);text-align:left;font:inherit;color:inherit}
+  .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+  .tile:hover img,.tile:focus-visible img{transform:scale(1.06)}
+  .tile span{position:absolute;left:0;right:0;bottom:0;padding:38px 18px 14px;background:linear-gradient(transparent,rgba(0,0,0,.58));color:var(--cream);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase}
+  .tile:focus-visible,.thumb:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+  /* LIGHTBOX */
+  .lb{position:fixed;inset:0;z-index:100;background:rgba(14,26,20,.95);display:flex;align-items:center;justify-content:center;padding:6vh 6vw}
+  .lb[hidden]{display:none}
+  .lb img{max-width:100%;max-height:82vh;object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .lb-cap{position:absolute;left:0;right:0;bottom:2.5vh;text-align:center;color:var(--cream);font-family:var(--serif);font-style:italic;font-size:1.25rem}
+  .lb button{position:absolute;background:none;border:0;color:var(--cream);font-size:2.8rem;line-height:1;cursor:pointer;padding:14px 18px;opacity:.85}
+  .lb button:hover,.lb button:focus-visible{opacity:1;color:var(--gold-2)}
+  .lb-close{top:1.5vh;right:1.5vw}
+  .lb-prev{left:.5vw;top:50%;transform:translateY(-50%)}
+  .lb-next{right:.5vw;top:50%;transform:translateY(-50%)}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .hero-bg{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity 1s ease, transform 1s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* Responsive */
+  @media (max-width:1080px){
+    .menu{position:fixed;inset:0;background:var(--forest);flex-direction:column;align-items:center;justify-content:center;gap:30px;transform:translateX(100%);transition:transform .4s}
+    .menu.open{transform:none}
+    .menu a{font-size:1rem}
+    .burger{display:block;position:relative;z-index:60}
+  }
+  @media (max-width:960px){
+    .about-grid,.horses-grid,.contact-grid,.rooms-grid{grid-template-columns:1fr;gap:56px}
+    .feat-grid,.events-grid{grid-template-columns:1fr 1fr}
+    .gal{grid-template-columns:1fr 1fr;grid-auto-rows:190px}
+    .gal > :nth-child(4){grid-row:span 1}
+    .gal > :nth-child(10){grid-column:span 1}
+    .horse-art{max-width:420px;margin:0 auto;width:100%}
+  }
+  @media (max-width:760px){
+    section{padding:84px 0}
+    .room-list{grid-template-columns:1fr}
+    .feat-grid,.events-grid{grid-template-columns:1fr}
+    .contact-info{padding:44px 30px}
+    .frame::before{inset:-10px 10px 10px -10px}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo">Karolina<small>Dom Weselny</small></a>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+    <ul class="menu" id="menu">
+      <li><a href="#o-nas">O nas</a></li>
+      <li><a href="#atuty">Atuty</a></li>
+      <li><a href="#konie">Konie</a></li>
+      <li><a href="#przyjecia">Przyjęcia</a></li>
+      <li><a href="#noclegi">Noclegi</a></li>
+      <li><a href="#galeria">Galeria</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero has-photo" id="top">
+  <img class="hero-bg" src="zdjecia/ogrod-staw-1440.webp" srcset="zdjecia/ogrod-staw-960.webp 960w, zdjecia/ogrod-staw-1440.webp 1440w, zdjecia/ogrod-staw-2048.webp 2048w" sizes="100vw" width="2048" height="1152" fetchpriority="high" style="object-position:55% 50%" alt="Ogród Domu Weselnego Karolina – staw z drewnianym mostkiem wśród zieleni">
+  <div class="hero-content">
+    <div class="eyebrow">Radomyśl nad Sanem</div>
+    <h1>Karolina</h1>
+    <div class="sub">Dom weselny wśród lasów, łąk i koni</div>
+    <div class="tags">Wesela · Przyjęcia · Pokoje do wynajęcia</div>
+    <div class="divider"><span></span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 21s-7-4.4-9.3-9C1.2 8.9 3 5 6.6 5 9 5 10.6 6.6 12 8.4 13.4 6.6 15 5 17.4 5 21 5 22.8 8.9 21.3 12 19 16.6 12 21 12 21Z"/></svg>
+    <span></span></div>
+    <div class="btns">
+      <a href="tel:+48608352732" class="btn solid">Zadzwoń: 608 352 732</a>
+      <a href="#o-nas" class="btn">Poznaj nas</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Przewiń</div>
+</header>
+
+<!-- ABOUT -->
+<section class="about" id="o-nas">
+  <div class="wrap about-grid">
+    <div class="about-text reveal">
+      <div class="script">Witamy</div>
+      <h2>Miejsce, w którym czas płynie wolniej</h2>
+      <p>Dom Weselny „Karolina” leży w Radomyślu nad Sanem, otoczony zielenią, lasem i spokojem wiejskiego krajobrazu. To miejsce stworzone z myślą o najważniejszych dniach w życiu – tych, które chce się zapamiętać na zawsze.</p>
+      <p>U nas goście czują się jak u siebie. Stawiamy na serdeczną, rodzinną atmosferę, dobrą kuchnię i uważność na każdy szczegół – od pierwszej rozmowy aż po ostatni taniec.</p>
+      <blockquote>„Przyroda, konie i ciepła atmosfera – tego nie da się zaaranżować w mieście.”</blockquote>
+      <div class="stats">
+        <div class="stat"><b>2</b><span>Klimatyzowane sale</span></div>
+        <div class="stat"><b>7–21</b><span>Codziennie</span></div>
+        <div class="stat"><b>∞</b><span>Zieleni wokół</span></div>
+      </div>
+    </div>
+    <div class="frame reveal">
+      <div class="photo">
+        <img src="zdjecia/dom-ogrod-640.webp" srcset="zdjecia/dom-ogrod-640.webp 640w, zdjecia/dom-ogrod-1000.webp 1000w, zdjecia/dom-ogrod-1400.webp 1400w" sizes="(max-width:960px) 90vw, 520px" width="1400" height="1867" loading="lazy" decoding="async" alt="Ogród z mostkiem nad stawem, kamienną altaną i kwitnącymi azaliami">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="atuty">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="script">Nasze atuty</div>
+      <h2>Wszystko, czego potrzeba do pięknego przyjęcia</h2>
+      <p>Komfort sal, uroki natury i miejsce na odpoczynek – w jednym miejscu.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat reveal">
+        <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M32 6 L18 30 h8 L14 46 h36 L38 30 h8 Z"/><line x1="32" y1="46" x2="32" y2="58"/><path d="M6 58 h52"/></svg>
+        <h3>Las i przyroda</h3>
+        <p>Zielone otoczenie, las na wyciągnięcie ręki i cisza, której nie zakłóca miejski zgiełk. Idealne tło do zdjęć.</p>
+      </div>
+      <div class="feat reveal">
+        <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 10 C 8 22 8 42 20 54 M46 10 C 56 22 56 42 44 54"/><path d="M18 10 h-6 M46 10 h6 M20 54 h-6 M44 54 h6"/><circle cx="13" cy="22" r="1.5"/><circle cx="12" cy="32" r="1.5"/><circle cx="14" cy="42" r="1.5"/><circle cx="51" cy="22" r="1.5"/><circle cx="52" cy="32" r="1.5"/><circle cx="50" cy="42" r="1.5"/></svg>
+        <h3>Konie</h3>
+        <p>Nasza wizytówka. Konie w okolicy domu to wyjątkowy klimat i niepowtarzalne kadry dla Pary Młodej.</p>
+      </div>
+      <div class="feat reveal">
+        <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 54 V26 L32 12 L54 26 V54 Z"/><path d="M24 54 V38 h16 v16"/><path d="M4 30 L32 8 L60 30"/></svg>
+        <h3>Dwie sale</h3>
+        <p>Eleganckie, przestronne i klimatyzowane sale – na kameralne spotkanie rodzinne i na huczne wesele.</p>
+      </div>
+      <div class="feat reveal">
+        <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 46 V22 M6 36 h52 v10 M58 36 V30 a8 8 0 0 0 -8 -8 H28 v14"/><circle cx="17" cy="29" r="5"/><path d="M6 46 v6 M58 46 v6"/></svg>
+        <h3>Pokoje do wynajęcia</h3>
+        <p>Dużo pokoi na miejscu – dla gości weselnych, ale też dla turystów i podróżnych. <a href="#noclegi" style="color:var(--gold)">Zobacz noclegi →</a></p>
+      </div>
+      <div class="feat reveal">
+        <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 30 L32 12 L56 30"/><line x1="14" y1="30" x2="14" y2="54"/><line x1="50" y1="30" x2="50" y2="54"/><path d="M14 38 Q32 28 50 38"/><path d="M4 54 h56"/></svg>
+        <h3>Ogród z altaną</h3>
+        <p>Duży ogród z altaną i placem zabaw – miejsce na ślub plenerowy, grilla, kociołek i radość najmłodszych.</p>
+      </div>
+      <div class="feat reveal">
+        <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8" y="8" width="48" height="48" rx="6"/><path d="M24 46 V18 h10 a8 8 0 0 1 0 16 H24"/></svg>
+        <h3>Parking</h3>
+        <p>Wygodny parking dla gości tuż przy obiekcie. Bez stresu i szukania miejsca.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HORSES -->
+<section class="horses" id="konie">
+  <div class="wrap horses-grid">
+    <div class="horse-art has-photo reveal">
+      <img src="zdjecia/konie-800.webp" srcset="zdjecia/konie-800.webp 800w, zdjecia/konie-1400.webp 1400w" sizes="(max-width:960px) 640px, 800px" width="1400" height="934" loading="lazy" decoding="async" style="object-position:51% 50%" alt="Przejażdżka konna po terenie Domu Weselnego Karolina">
+    </div>
+    <div class="reveal">
+      <div class="script">Wyjątkowy klimat</div>
+      <h2>Wesele w towarzystwie koni</h2>
+      <p>To, co wyróżnia „Karolinę”, to bliskość natury – a w niej konie. Ich spokój i piękno nadają przyjęciu niezwykły, sielski charakter, którego nie znajdziecie w typowej sali weselnej.</p>
+      <ul>
+        <li>Romantyczna sesja zdjęciowa Pary Młodej z końmi w tle</li>
+        <li>Plenerowe kadry wśród łąk i lasu – bez wyjeżdżania z wesela</li>
+        <li>Atrakcja, którą zachwycą się dzieci i dorośli</li>
+      </ul>
+      <a href="#kontakt" class="btn">Zapytaj o szczegóły</a>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="przyjecia">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="script">Organizujemy</div>
+      <h2>Przyjęcia na każdą okazję</h2>
+      <p>Każde wydarzenie przygotowujemy indywidualnie, z dbałością o smak, wystrój i dobrą atmosferę.</p>
+    </div>
+    <div class="events-grid reveal">
+      <div class="event"><div class="num">01</div><h3>Wesela</h3><p>Dzień, który pamięta się całe życie – od ceremonii w plenerze po zabawę do białego rana.</p></div>
+      <div class="event"><div class="num">02</div><h3>Chrzciny</h3><p>Kameralne, rodzinne przyjęcie w ciepłej i spokojnej atmosferze.</p></div>
+      <div class="event"><div class="num">03</div><h3>Komunie</h3><p>Uroczysty obiad, a dla dzieci ogród i plac zabaw do szaleństw.</p></div>
+      <div class="event"><div class="num">04</div><h3>Jubileusze</h3><p>Rocznice, urodziny i okrągłe okazje celebrowane w gronie najbliższych.</p></div>
+      <div class="event"><div class="num">05</div><h3>Imprezy firmowe</h3><p>Spotkania, integracje i firmowe wigilie z dala od biurowej codzienności.</p></div>
+      <div class="event"><div class="num">06</div><h3>Grill i kociołek</h3><p>Imprezy ogrodowe na świeżym powietrzu – grill, kociołek i biesiada pod altaną.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section class="rooms" id="noclegi">
+  <div class="wrap rooms-grid">
+    <div class="frame wide reveal">
+      <div class="photo">
+        <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f5a47"/><stop offset=".7" stop-color="#d9ad7c"/><stop offset="1" stop-color="#efcf9e"/></linearGradient>
+            <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe4d1"/><stop offset="1" stop-color="#e4d5bb"/></linearGradient>
+          </defs>
+          <rect width="400" height="320" fill="url(#wall)"/>
+          <rect y="262" width="400" height="58" fill="#c9ad86"/>
+          <line x1="0" y1="262" x2="400" y2="262" stroke="#b8935a" stroke-width="2"/>
+          <!-- okno z widokiem na las -->
+          <rect x="128" y="34" width="144" height="118" fill="url(#sky2)"/>
+          <circle cx="200" cy="128" r="26" fill="#fbe3b5" opacity=".8"/>
+          <g fill="#2c5140"><polygon points="128,152 146,92 164,152"/><polygon points="152,152 172,80 192,152"/><polygon points="210,152 230,86 250,152"/><polygon points="236,152 256,98 272,152"/></g>
+          <rect x="128" y="34" width="144" height="118" fill="none" stroke="#fffdf8" stroke-width="7"/>
+          <line x1="200" y1="34" x2="200" y2="152" stroke="#fffdf8" stroke-width="5"/>
+          <line x1="128" y1="92" x2="272" y2="92" stroke="#fffdf8" stroke-width="5"/>
+          <!-- zasłony -->
+          <path d="M106 24 h30 c-6 50 -2 100 10 140 h-40 Z" fill="#c9d3bd"/>
+          <path d="M294 24 h-30 c6 50 2 100 -10 140 h40 Z" fill="#c9d3bd"/>
+          <rect x="98" y="20" width="204" height="6" rx="3" fill="#b8935a"/>
+          <!-- łóżko -->
+          <rect x="88" y="176" width="224" height="62" rx="12" fill="#2c5140"/>
+          <ellipse cx="150" cy="214" rx="44" ry="14" fill="#fffdf8"/>
+          <ellipse cx="250" cy="214" rx="44" ry="14" fill="#fffdf8"/>
+          <rect x="76" y="222" width="248" height="48" rx="8" fill="#fffdf8"/>
+          <rect x="76" y="240" width="248" height="30" rx="6" fill="#b8c9a0"/>
+          <rect x="76" y="240" width="248" height="5" fill="#9fb487"/>
+          <!-- szafki i lampki -->
+          <rect x="22" y="224" width="40" height="46" fill="#a98b62"/>
+          <rect x="338" y="224" width="40" height="46" fill="#a98b62"/>
+          <path d="M30 196 h24 l-5 -18 h-14 Z" fill="#f3dcae"/><line x1="42" y1="196" x2="42" y2="224" stroke="#7a6446" stroke-width="3"/>
+          <path d="M346 196 h24 l-5 -18 h-14 Z" fill="#f3dcae"/><line x1="358" y1="196" x2="358" y2="224" stroke="#7a6446" stroke-width="3"/>
+          <circle cx="42" cy="190" r="22" fill="#ffe7b8" opacity=".25"/><circle cx="358" cy="190" r="22" fill="#ffe7b8" opacity=".25"/>
+        </svg>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="script">Noclegi</div>
+      <h2>Pokoje do wynajęcia</h2>
+      <p class="lead">Mamy <strong>dużo pokoi do wynajęcia</strong> – i nie tylko dla gości weselnych. Zatrzymaj się u nas na jedną noc albo na dłużej i odpocznij w ciszy, z lasem i zielenią za oknem.</p>
+      <div class="room-list">
+        <div class="room-item">
+          <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.4-9.3-9C1.2 8.9 3 5 6.6 5 9 5 10.6 6.6 12 8.4 13.4 6.6 15 5 17.4 5 21 5 22.8 8.9 21.3 12 19 16.6 12 21 12 21Z"/></svg>Dla gości weselnych</h4>
+          <p>Goście z daleka nocują na miejscu – bez szukania hotelu i martwienia się o powrót po zabawie.</p>
+        </div>
+        <div class="room-item">
+          <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3 L5 14 h4 L4 21 h16 l-5 -7 h4 Z"/></svg>Dla turystów i podróżnych</h4>
+          <p>Spokojna baza w Radomyślu nad Sanem – blisko lasów i natury, z dala od zgiełku.</p>
+        </div>
+        <div class="room-item">
+          <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 20c0-3.3 2.5-6 5.5-6s5.5 2.7 5.5 6M13 15.2c1-.8 2.2-1.2 3.5-1.2 2.8 0 5 2.4 5 5.5"/></svg>Dla grup i firm</h4>
+          <p>Duża liczba pokoi pozwala przenocować całą grupę. Zapytaj o wolne terminy.</p>
+        </div>
+        <div class="room-item">
+          <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9.5 17V7h4a3 3 0 0 1 0 6h-4"/></svg>Parking i ogród</h4>
+          <p>Auto zostawisz na parkingu przy obiekcie, a wieczór spędzisz w ogrodzie z altaną.</p>
+        </div>
+      </div>
+      <div class="btns" style="justify-content:flex-start">
+        <a href="tel:+48608352732" class="btn solid">Zapytaj o wolny pokój</a>
+        <a href="https://www.facebook.com/domkarolina/" target="_blank" rel="noopener" class="btn dark">Napisz na Facebooku</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="galeria">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="script">Galeria</div>
+      <h2>Zobacz, jak u nas jest</h2>
+      <p>Więcej zdjęć z wesel i przyjęć znajdziecie na naszym fanpage’u.</p>
+    </div>
+    <div class="gal reveal" id="gal">
+      <button class="tile" type="button" data-full="zdjecia/sala-weselna-2048.webp" data-caption="Sala weselna" aria-label="Powiększ zdjęcie: Sala weselna"><img src="zdjecia/sala-weselna-640.webp" srcset="zdjecia/sala-weselna-640.webp 640w, zdjecia/sala-weselna-1200.webp 1200w" sizes="(max-width:960px) 100vw, 600px" width="1200" height="800" loading="lazy" decoding="async" alt="Jasna, przestronna sala weselna z nakrytymi stołami"><span>Sala weselna</span></button>
+      <button class="tile" type="button" data-full="zdjecia/altany-2048.webp" data-caption="Altany z huśtawkami" aria-label="Powiększ zdjęcie: Altany z huśtawkami"><img src="zdjecia/altany-640.webp" srcset="zdjecia/altany-640.webp 640w, zdjecia/altany-1200.webp 1200w" sizes="(max-width:960px) 50vw, 300px" width="1200" height="779" loading="lazy" decoding="async" alt="Altany z białymi zasłonami i huśtawkami w ogrodzie"><span>Altany z huśtawkami</span></button>
+      <button class="tile" type="button" data-full="zdjecia/wiejski-stol-2048.webp" data-caption="Wiejski stół" aria-label="Powiększ zdjęcie: Wiejski stół"><img src="zdjecia/wiejski-stol-640.webp" srcset="zdjecia/wiejski-stol-640.webp 640w, zdjecia/wiejski-stol-1200.webp 1200w" sizes="(max-width:960px) 50vw, 300px" width="1200" height="800" loading="lazy" decoding="async" alt="Wiejski stół z wędlinami i swojskim jadłem"><span>Wiejski stół</span></button>
+      <button class="tile" type="button" data-full="zdjecia/ogrod-kaczki-1734.webp" data-caption="Ogród" aria-label="Powiększ zdjęcie: Ogród"><img src="zdjecia/ogrod-kaczki-640.webp" srcset="zdjecia/ogrod-kaczki-640.webp 640w, zdjecia/ogrod-kaczki-1200.webp 1200w" sizes="(max-width:960px) 50vw, 640px" width="1200" height="901" loading="lazy" decoding="async" alt="Kaczki w skalnym ogrodzie" style="object-position:56% 50%"><span>Ogród</span></button>
+      <button class="tile" type="button" data-full="zdjecia/staw-mostek-1734.webp" data-caption="Staw z mostkiem" aria-label="Powiększ zdjęcie: Staw z mostkiem"><img src="zdjecia/staw-mostek-640.webp" srcset="zdjecia/staw-mostek-640.webp 640w, zdjecia/staw-mostek-1200.webp 1200w" sizes="(max-width:960px) 50vw, 300px" width="1200" height="901" loading="lazy" decoding="async" alt="Staw z drewnianym mostkiem i latarniami w ogrodzie"><span>Staw z mostkiem</span></button>
+      <button class="tile" type="button" data-full="zdjecia/plener-love-1499.webp" data-caption="Plener do zdjęć" aria-label="Powiększ zdjęcie: Plener do zdjęć"><img src="zdjecia/plener-love-640.webp" srcset="zdjecia/plener-love-640.webp 640w, zdjecia/plener-love-1200.webp 1200w" sizes="(max-width:960px) 100vw, 600px" width="1200" height="758" loading="lazy" decoding="async" alt="Napis LOVE z kwiatów na trawniku wśród tui" style="object-position:50% 55%"><span>Plener do zdjęć</span></button>
+      <button class="tile" type="button" data-full="zdjecia/druga-sala-2048.webp" data-caption="Druga sala" aria-label="Powiększ zdjęcie: Druga sala"><img src="zdjecia/druga-sala-640.webp" srcset="zdjecia/druga-sala-640.webp 640w, zdjecia/druga-sala-1200.webp 1200w" sizes="(max-width:960px) 50vw, 300px" width="1200" height="900" loading="lazy" decoding="async" alt="Druga sala z drewnianym parkietem i długimi stołami"><span>Druga sala</span></button>
+      <button class="tile" type="button" data-full="zdjecia/przyjecie-rodzinne-1448.webp" data-caption="Przyjęcia rodzinne" aria-label="Powiększ zdjęcie: Przyjęcia rodzinne"><img src="zdjecia/przyjecie-rodzinne-640.webp" srcset="zdjecia/przyjecie-rodzinne-640.webp 640w, zdjecia/przyjecie-rodzinne-1200.webp 1200w" sizes="(max-width:960px) 50vw, 300px" width="1200" height="900" loading="lazy" decoding="async" alt="Sala udekorowana na przyjęcie rodzinne – balony i kwiaty"><span>Przyjęcia rodzinne</span></button>
+      <button class="tile" type="button" data-full="zdjecia/ogrod-noca-2048.webp" data-caption="Ogród nocą" aria-label="Powiększ zdjęcie: Ogród nocą"><img src="zdjecia/ogrod-noca-640.webp" srcset="zdjecia/ogrod-noca-640.webp 640w, zdjecia/ogrod-noca-1200.webp 1200w" sizes="(max-width:960px) 50vw, 300px" width="1200" height="900" loading="lazy" decoding="async" alt="Oświetlony ogród z mostkiem wieczorem"><span>Ogród nocą</span></button>
+      <button class="tile" type="button" data-full="zdjecia/zastawione-stoly-1448.webp" data-caption="Suto zastawione stoły" aria-label="Powiększ zdjęcie: Suto zastawione stoły"><img src="zdjecia/zastawione-stoly-640.webp" srcset="zdjecia/zastawione-stoly-640.webp 640w, zdjecia/zastawione-stoly-1200.webp 1200w" sizes="(max-width:960px) 50vw, 600px" width="1200" height="900" loading="lazy" decoding="async" alt="Długie, suto zastawione stoły w sali weselnej"><span>Suto zastawione stoły</span></button>
+    </div>
+    <div class="note"><a href="https://www.facebook.com/domkarolina/" target="_blank" rel="noopener">Więcej zdjęć na Facebooku →</a></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <img class="cta-bg" src="zdjecia/altany-noca-1280.webp" srcset="zdjecia/altany-noca-1280.webp 1280w, zdjecia/altany-noca-1920.webp 1920w" sizes="100vw" width="1920" height="1449" loading="lazy" decoding="async" alt="">
+  <div class="wrap reveal">
+    <div class="script">Wasz dzień, nasze serce</div>
+    <p>Zadzwońcie i umówcie się na spotkanie. Pokażemy sale, pokoje, ogród i okolicę – i opowiemy, jak możemy przygotować Wasze przyjęcie lub pobyt.</p>
+    <div class="btns"><a href="tel:+48608352732" class="btn solid">+48 608 352 732</a><a href="https://www.facebook.com/domkarolina/" target="_blank" rel="noopener" class="btn">Napisz na Facebooku</a></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="kontakt">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="script">Kontakt</div>
+      <h2>Zapraszamy do Radomyśla nad Sanem</h2>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-info">
+        <h3>Dom Weselny „Karolina”</h3>
+        <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><div><small>Adres</small><span>ul. Legionów 1<br>37-455 Radomyśl nad Sanem</span></div></div>
+        <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg><div><small>Telefon</small><a href="tel:+48608352732">+48 608 352 732</a></div></div>
+        <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><small>Godziny otwarcia</small><span>Poniedziałek – niedziela<br>07:00 – 21:00</span></div></div>
+        <div class="ci"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v7h4v-7H16l.5-4h-3V9c0-.6.4-1 1-1Z"/></svg><div><small>Facebook</small><a href="https://www.facebook.com/domkarolina/" target="_blank" rel="noopener">facebook.com/domkarolina</a></div></div>
+      </div>
+      <div class="map">
+        <iframe loading="lazy" title="Mapa dojazdu" src="https://maps.google.com/maps?q=ul.%20Legion%C3%B3w%201%2C%2037-455%20Radomy%C5%9Bl%20nad%20Sanem&z=15&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a href="#top" class="logo">Karolina<small>Dom Weselny</small></a>
+  <p style="letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;color:var(--gold-2);margin-bottom:8px">Wesela · Przyjęcia · Pokoje do wynajęcia</p>
+  <p>ul. Legionów 1, 37-455 Radomyśl nad Sanem · <a href="tel:+48608352732">608 352 732</a></p>
+  <p style="margin-top:8px;opacity:.6">© <span id="yr"></span> Dom Weselny „Karolina”</p>
+</footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Powiększone zdjęcie">
+  <button class="lb-close" type="button" aria-label="Zamknij">×</button>
+  <button class="lb-prev" type="button" aria-label="Poprzednie zdjęcie">‹</button>
+  <img alt="">
+  <button class="lb-next" type="button" aria-label="Następne zdjęcie">›</button>
+  <div class="lb-cap"></div>
+</div>
+
+<script>
+  // Powiększanie zdjęć (galeria i pokoje)
+  const lb = document.getElementById("lb");
+  if (lb) {
+    const items = [...document.querySelectorAll("[data-full]")];
+    const lbImg = lb.querySelector("img"), lbCap = lb.querySelector(".lb-cap");
+    let cur = 0, lastFocus = null, touchX = null;
+    const show = i => {
+      cur = (i + items.length) % items.length;
+      const el = items[cur];
+      lbImg.src = el.dataset.full;
+      lbImg.alt = el.dataset.caption || "";
+      lbCap.textContent = el.dataset.caption || "";
+    };
+    const open = i => { lastFocus = document.activeElement; show(i); lb.hidden = false; document.body.style.overflow = "hidden"; lb.querySelector(".lb-close").focus(); };
+    const close = () => { lb.hidden = true; document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); };
+    items.forEach((el, i) => el.addEventListener("click", () => open(i)));
+    lb.querySelector(".lb-close").addEventListener("click", close);
+    lb.querySelector(".lb-prev").addEventListener("click", e => { e.stopPropagation(); show(cur - 1); });
+    lb.querySelector(".lb-next").addEventListener("click", e => { e.stopPropagation(); show(cur + 1); });
+    lb.addEventListener("click", e => { if (e.target === lb) close(); });
+    lb.addEventListener("touchstart", e => { touchX = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener("touchend", e => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX; touchX = null;
+      if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
+    });
+    addEventListener("keydown", e => {
+      if (lb.hidden) return;
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowLeft") show(cur - 1);
+      else if (e.key === "ArrowRight") show(cur + 1);
+    });
+  }
+
+  // Nawigacja
+  const nav = document.getElementById("nav");
+  addEventListener("scroll",()=>nav.classList.toggle("scrolled", scrollY>60));
+  const menu = document.getElementById("menu");
+  document.getElementById("burger").onclick = ()=>menu.classList.toggle("open");
+  menu.querySelectorAll("a").forEach(a=>a.onclick=()=>menu.classList.remove("open"));
+
+  // Animacje przy przewijaniu
+  const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
