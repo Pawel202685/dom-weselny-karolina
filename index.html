@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>if("IntersectionObserver" in window)document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("js");if("IntersectionObserver" in window)document.documentElement.classList.add("io")</script>
 <title>Dom Weselny „Karolina”, Radomyśl nad Sanem – wesela i noclegi</title>
 <meta name="description" content="Wesela, chrzciny, komunie i jubileusze wśród zieleni i koni. Dwie klimatyzowane sale, pokoje do wynajęcia, ogród z altaną i parking – Radomyśl nad Sanem.">
 <meta property="og:type" content="website">
@@ -90,7 +90,8 @@
   .photo{position:relative;width:100%;height:100%;overflow:hidden;background:var(--forest)}
   .stats{display:flex;gap:44px;margin-top:34px;flex-wrap:wrap}
   .stat b{display:block;font-family:var(--serif);font-size:2.6rem;font-weight:500;color:var(--forest);line-height:1;font-variant-numeric:lining-nums}
-  .stat span{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .stat span{display:block;margin-top:6px;font-size:.75rem;line-height:1.5;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  @media (max-width:1100px){.stats{column-gap:28px}}
 
   /* FEATURES */
   .features{background:var(--cream)}
@@ -117,7 +118,7 @@
   /* EVENTS */
   .events-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(184,147,90,.25);border:1px solid rgba(184,147,90,.25)}
   .event{background:var(--paper);padding:48px 40px;position:relative;overflow:hidden;transition:background .4s}
-  .event .num{font-family:var(--serif);font-size:3.4rem;color:var(--sage);line-height:1;transition:color .4s}
+  .event .num{font-family:var(--serif);font-size:3.4rem;color:var(--sage);line-height:1;transition:color .4s;font-variant-numeric:lining-nums}
   .event h3{font-family:var(--serif);font-weight:500;font-size:1.75rem;color:var(--forest);margin:8px 0 10px;transition:color .4s}
   .event p{font-size:.95rem;color:var(--muted);transition:color .4s}
   .event:hover{background:var(--forest)}
@@ -202,20 +203,23 @@
   .lb-prev{left:.5vw;top:50%;transform:translateY(-50%)}
   .lb-next{right:.5vw;top:50%;transform:translateY(-50%)}
 
-  /* Reveal – treść chowamy tylko wtedy, gdy działa JavaScript */
-  .js .reveal{opacity:0;transform:translateY(30px);transition:opacity 1s ease, transform 1s ease}
-  .js .reveal.in{opacity:1;transform:none}
-  .js .feat.reveal.in{transition:opacity 1s ease, transform .4s, box-shadow .4s}
-  .js .feat.reveal.in:hover{transform:translateY(-6px)}
+  /* Reveal – treść chowamy tylko wtedy, gdy przeglądarka umie ją odsłonić (klasa io) */
+  .io .reveal{opacity:0;transform:translateY(30px);transition:opacity 1s ease, transform 1s ease}
+  .io .reveal.in{opacity:1;transform:none}
+  .io .feat.reveal.in{transition:opacity 1s ease, transform .4s, box-shadow .4s}
+  .io .feat.reveal.in:hover{transform:translateY(-6px)}
 
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .hero-bg{animation:none}
-    .js .reveal{opacity:1;transform:none;transition:none}
-    .js .feat.reveal.in{transition:none}
+    .io .reveal{opacity:1;transform:none;transition:none}
+    .io .feat.reveal.in{transition:none}
     .scroll-hint::after{animation:none}
   }
-  @media print{.js .reveal{opacity:1;transform:none}}
+  @media print{
+    .io .reveal{opacity:1;transform:none}
+    nav,.scroll-hint,.map-ph .btns,.map-ph small{display:none}
+  }
 
   /* Responsive */
   @media (max-width:1080px){
@@ -264,10 +268,10 @@
 <header class="hero has-photo" id="top">
   <img class="hero-bg" src="zdjecia/ogrod-staw-1440.webp" srcset="zdjecia/ogrod-staw-960.webp 960w, zdjecia/ogrod-staw-1440.webp 1440w, zdjecia/ogrod-staw-1976.webp 1976w" sizes="100vw" width="1976" height="1152" fetchpriority="high" style="object-position:55% 50%" alt="Ogród Domu Weselnego Karolina – staw z drewnianym mostkiem wśród zieleni">
   <div class="hero-content">
-    <div class="eyebrow">Radomyśl nad Sanem</div>
+    <div class="eyebrow">Radomyśl nad&nbsp;Sanem</div>
     <h1>Karolina</h1>
     <div class="sub">Dom weselny wśród lasów, łąk i&nbsp;koni</div>
-    <div class="tags">Wesela · Przyjęcia · Pokoje do wynajęcia</div>
+    <div class="tags">Wesela · Przyjęcia · Pokoje&nbsp;do&nbsp;wynajęcia</div>
     <div class="divider"><span></span>
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 21s-7-4.4-9.3-9C1.2 8.9 3 5 6.6 5 9 5 10.6 6.6 12 8.4 13.4 6.6 15 5 17.4 5 21 5 22.8 8.9 21.3 12 19 16.6 12 21 12 21Z"/></svg>
     <span></span></div>
@@ -285,7 +289,7 @@
     <div class="about-text reveal">
       <div class="script">Witamy</div>
       <h2>Miejsce, w&nbsp;którym czas płynie wolniej</h2>
-      <p>Dom Weselny „Karolina” leży w&nbsp;Radomyślu nad Sanem, otoczony zielenią, lasem i&nbsp;spokojem wiejskiego krajobrazu. To miejsce stworzone z&nbsp;myślą o&nbsp;najważniejszych dniach w&nbsp;życiu&nbsp;– tych, które chce się zapamiętać na zawsze.</p>
+      <p>Dom Weselny „Karolina” leży w&nbsp;Radomyślu nad&nbsp;Sanem, otoczony zielenią, lasem i&nbsp;spokojem wiejskiego krajobrazu. To miejsce stworzone z&nbsp;myślą o&nbsp;najważniejszych dniach w&nbsp;życiu&nbsp;– tych, które chce się zapamiętać na zawsze.</p>
       <p>U&nbsp;nas goście czują się jak u&nbsp;siebie. Stawiamy na serdeczną, rodzinną atmosferę, dobrą kuchnię i&nbsp;dbałość o&nbsp;każdy szczegół&nbsp;– od pierwszej rozmowy aż po ostatni taniec.</p>
       <blockquote>Przyrody, koni i&nbsp;takiej atmosfery nie da się odtworzyć w&nbsp;mieście.</blockquote>
       <div class="stats">
@@ -329,7 +333,7 @@
       <div class="feat reveal">
         <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 46 V22 M6 36 h52 v10 M58 36 V30 a8 8 0 0 0 -8 -8 H28 v14"/><circle cx="17" cy="29" r="5"/><path d="M6 46 v6 M58 46 v6"/></svg>
         <h3>Pokoje do wynajęcia</h3>
-        <p>Dużo pokoi na miejscu&nbsp;– dla gości weselnych, ale też dla turystów i&nbsp;podróżnych. <a href="#noclegi" style="color:var(--gold)">Zobacz noclegi →</a></p>
+        <p>Dużo pokoi na miejscu&nbsp;– dla gości weselnych, ale też dla turystów i&nbsp;podróżnych. <a href="#noclegi" style="color:var(--gold)">Zobacz&nbsp;noclegi&nbsp;→</a></p>
       </div>
       <div class="feat reveal">
         <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 30 L32 12 L56 30"/><line x1="14" y1="30" x2="14" y2="54"/><line x1="50" y1="30" x2="50" y2="54"/><path d="M14 38 Q32 28 50 38"/><path d="M4 54 h56"/></svg>
@@ -435,7 +439,7 @@
         </div>
         <div class="room-item">
           <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3 L5 14 h4 L4 21 h16 l-5 -7 h4 Z"/></svg>Dla turystów i&nbsp;podróżnych</h4>
-          <p>Spokojna baza w&nbsp;Radomyślu nad Sanem&nbsp;– blisko lasów, z&nbsp;dala od zgiełku.</p>
+          <p>Spokojna baza w&nbsp;Radomyślu nad&nbsp;Sanem&nbsp;– blisko lasów, z&nbsp;dala od zgiełku.</p>
         </div>
         <div class="room-item">
           <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 20c0-3.3 2.5-6 5.5-6s5.5 2.7 5.5 6M13 15.2c1-.8 2.2-1.2 3.5-1.2 2.8 0 5 2.4 5 5.5"/></svg>Dla grup i&nbsp;firm</h4>
@@ -493,12 +497,12 @@
   <div class="wrap">
     <div class="head reveal">
       <div class="script">Kontakt</div>
-      <h2>Zapraszamy do Radomyśla nad Sanem</h2>
+      <h2>Zapraszamy do Radomyśla nad&nbsp;Sanem</h2>
     </div>
     <div class="contact-grid reveal">
       <div class="contact-info">
         <h3>Dom Weselny „Karolina”</h3>
-        <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><div><small>Adres</small><span>ul.&nbsp;Legionów&nbsp;1<br>37-455 Radomyśl nad Sanem</span></div></div>
+        <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><div><small>Adres</small><span>ul.&nbsp;Legionów&nbsp;1<br>37-455 Radomyśl nad&nbsp;Sanem</span></div></div>
         <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg><div><small>Telefon</small><a href="tel:+48608352732">+48&nbsp;608&nbsp;352&nbsp;732</a></div></div>
         <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><small>Kontakt i&nbsp;spotkania</small><span>Poniedziałek–niedziela<br>7:00–21:00</span></div></div>
         <div class="ci"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v7h4v-7H16l.5-4h-3V9c0-.6.4-1 1-1Z"/></svg><div><small>Facebook</small><a href="https://www.facebook.com/domkarolina/" target="_blank" rel="noopener">facebook.com/domkarolina</a></div></div>
@@ -506,7 +510,7 @@
       <div class="map" id="map">
         <div class="map-ph">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-          <b>ul.&nbsp;Legionów&nbsp;1<br>Radomyśl nad Sanem</b>
+          <b>ul.&nbsp;Legionów&nbsp;1<br>Radomyśl nad&nbsp;Sanem</b>
           <div class="btns">
             <button type="button" class="btn solid" id="mapBtn">Pokaż mapę</button>
             <a class="btn dark" href="https://www.google.com/maps/dir/?api=1&amp;destination=ul.%20Legion%C3%B3w%201%2C%2037-455%20Radomy%C5%9Bl%20nad%20Sanem" target="_blank" rel="noopener">Wyznacz trasę</a>
@@ -520,8 +524,8 @@
 
 <footer>
   <a href="#top" class="logo">Karolina<small>Dom Weselny</small></a>
-  <p style="letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;color:var(--gold-2);margin-bottom:8px">Wesela · Przyjęcia · Pokoje do wynajęcia</p>
-  <p>ul.&nbsp;Legionów&nbsp;1, 37-455 Radomyśl nad Sanem · <a href="tel:+48608352732">608&nbsp;352&nbsp;732</a></p>
+  <p style="letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;color:var(--gold-2);margin-bottom:8px">Wesela · Przyjęcia · Pokoje&nbsp;do&nbsp;wynajęcia</p>
+  <p>ul.&nbsp;Legionów&nbsp;1, 37-455 Radomyśl nad&nbsp;Sanem · <a href="tel:+48608352732">608&nbsp;352&nbsp;732</a></p>
   <p style="margin-top:8px;opacity:.6">© <span id="yr"></span> Dom Weselny „Karolina”</p>
 </footer>
 
@@ -590,7 +594,6 @@
     const m = document.getElementById("map");
     m.textContent = "";
     m.appendChild(f);
-    f.tabIndex = -1;
     f.focus({ preventScroll: true });
   });
 
